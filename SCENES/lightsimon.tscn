@@ -1,0 +1,94 @@
+[gd_scene load_steps=12 format=3 uid="uid://c1us4y4jisp2b"]
+
+[ext_resource type="Texture2D" uid="uid://nnswkqlfj5wa" path="res://ASSETS/textures/lights/blue_off.png" id="1_ma1gj"]
+[ext_resource type="Script" uid="uid://df0cn28gtfti3" path="res://SCRIPTS/lightsimon.gd" id="1_n6rc1"]
+[ext_resource type="Texture2D" uid="uid://wsadm3p2kvgo" path="res://ASSETS/textures/lights/blue_on.png" id="2_00ysa"]
+[ext_resource type="Texture2D" uid="uid://mpjmjhmdtjlc" path="res://ASSETS/textures/lights/green_off.png" id="3_yjpaf"]
+[ext_resource type="Texture2D" uid="uid://ctpx00bbak0p8" path="res://ASSETS/textures/lights/green_on.png" id="4_psnbt"]
+[ext_resource type="Texture2D" uid="uid://dbbhg5mgwpx3h" path="res://ASSETS/textures/lights/red_off.png" id="5_rcnre"]
+[ext_resource type="Texture2D" uid="uid://bx3lqikl7iy1v" path="res://ASSETS/textures/lights/red_on.png" id="6_bf7ou"]
+[ext_resource type="Texture2D" uid="uid://rrqbbnfp4h3f" path="res://ASSETS/textures/lights/yellow_off.png" id="7_jd7xy"]
+[ext_resource type="Texture2D" uid="uid://bo1supo7mvbdf" path="res://ASSETS/textures/lights/yellow_on.png" id="8_q00u3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x8qc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ma1gj")
+}],
+"loop": true,
+"name": &"b_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_00ysa")
+}],
+"loop": true,
+"name": &"b_on",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yjpaf")
+}],
+"loop": true,
+"name": &"g_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_psnbt")
+}],
+"loop": true,
+"name": &"g_on",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rcnre")
+}],
+"loop": true,
+"name": &"r_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bf7ou")
+}],
+"loop": true,
+"name": &"r_on",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_jd7xy")
+}],
+"loop": true,
+"name": &"y_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_q00u3")
+}],
+"loop": true,
+"name": &"y_on",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2iq1"]
+size = Vector2(22, 20)
+
+[node name="LightSimon" type="StaticBody2D"]
+script = ExtResource("1_n6rc1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_x8qc2")
+animation = &"b_on"
+frame_progress = 0.45643
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_d2iq1")

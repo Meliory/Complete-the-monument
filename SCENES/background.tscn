@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://dguwfrvvsrfy0"]
+
+[ext_resource type="Texture2D" uid="uid://drq4ph0glh82r" path="res://ASSETS/textures/background/01 background.png" id="2_1nm0e"]
+[ext_resource type="Texture2D" uid="uid://b3me2wx0fi4bj" path="res://ASSETS/textures/background/02 background.png" id="2_5yviq"]
+[ext_resource type="Texture2D" uid="uid://ddynarwbtam5o" path="res://ASSETS/textures/background/03 background B.png" id="3_gvssf"]
+[ext_resource type="Texture2D" uid="uid://dw7vj802pag4e" path="res://ASSETS/textures/background/04 background.png" id="4_xfw66"]
+[ext_resource type="Texture2D" uid="uid://bd1oxtmoj0kn4" path="res://ASSETS/textures/background/05 background.png" id="5_m8842"]
+
+[node name="Background" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("2_1nm0e")
+centered = false
+region_rect = Rect2(0, 0, 426, 384)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("2_5yviq")
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("3_gvssf")
+centered = false
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("4_xfw66")
+centered = false
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("5_m8842")
+centered = false

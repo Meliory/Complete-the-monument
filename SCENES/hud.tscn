@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjfjxm7bm1gtc"]
+
+[ext_resource type="Script" uid="uid://c1tdspmn7okh3" path="res://SCRIPTS/hud.gd" id="1_2j503"]
+[ext_resource type="Texture2D" uid="uid://bkv56ibgmx2o0" path="res://ASSETS/textures/chest/key.png" id="1_tk521"]
+[ext_resource type="FontFile" uid="uid://ddkw8gbh8kuyv" path="res://ASSETS/FONTS/Handle.otf" id="2_t31rc"]
+[ext_resource type="Texture2D" uid="uid://b20e2723rioj" path="res://ASSETS/textures/gems/canister.png" id="3_tsdav"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mul8n"]
+font = ExtResource("2_t31rc")
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2j503")
+
+[node name="Llaves" type="Label" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = 88.0
+offset_bottom = 39.0
+text = "x 0"
+label_settings = SubResource("LabelSettings_mul8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(24, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("1_tk521")
+
+[node name="Blue" type="Sprite2D" parent="."]
+position = Vector2(144, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("3_tsdav")
+
+[node name="Red" type="Sprite2D" parent="."]
+position = Vector2(104, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("3_tsdav")
+
+[node name="Yellow" type="Sprite2D" parent="."]
+position = Vector2(184, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("3_tsdav")

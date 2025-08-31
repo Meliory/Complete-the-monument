@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://c37soax4fym1u"]
+
+[ext_resource type="FontFile" uid="uid://ddkw8gbh8kuyv" path="res://ASSETS/FONTS/Handle.otf" id="1_hnlu0"]
+[ext_resource type="Script" uid="uid://7vacjgjfm1ly" path="res://SCRIPTS/cartel_texto.gd" id="1_sfy5r"]
+[ext_resource type="Texture2D" uid="uid://dp277vvpmn52o" path="res://ASSETS/textures/tileMap/sing-screen.png" id="2_w1dhs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u4cmr"]
+font = ExtResource("1_hnlu0")
+font_size = 37
+font_color = Color(0.160784, 0.160784, 0.160784, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0.439216, 0.329412, 0.254902, 0.384314)
+
+[node name="CartelTexto" type="CanvasLayer"]
+script = ExtResource("1_sfy5r")
+
+[node name="Cartel" type="Sprite2D" parent="."]
+position = Vector2(576, 596)
+texture = ExtResource("2_w1dhs")
+
+[node name="Label" type="Label" parent="Cartel"]
+offset_left = -560.0
+offset_top = -36.0
+offset_right = 560.0
+offset_bottom = 43.0
+text = "Puzzle... "
+label_settings = SubResource("LabelSettings_u4cmr")
+autowrap_mode = 3

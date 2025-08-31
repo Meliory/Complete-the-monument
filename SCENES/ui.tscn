@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dh0j8huwjyx5b"]
+
+[ext_resource type="PackedScene" uid="uid://cjfjxm7bm1gtc" path="res://SCENES/hud.tscn" id="1_bjvhv"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="HUD" parent="." instance=ExtResource("1_bjvhv")]

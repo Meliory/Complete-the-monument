@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3 uid="uid://8a66t2ouvupy"]
+
+[ext_resource type="PackedScene" uid="uid://dguwfrvvsrfy0" path="res://SCENES/background.tscn" id="1_kmmvh"]
+[ext_resource type="Script" path="res://SCRIPTS/monumento.gd" id="1_qfpvo"]
+[ext_resource type="PackedScene" uid="uid://rr1ksoq81ufc" path="res://SCENES/pers.tscn" id="2_byw3i"]
+[ext_resource type="PackedScene" uid="uid://blwnmjlvijc18" path="res://SCENES/tile_map.tscn" id="3_26los"]
+[ext_resource type="PackedScene" uid="uid://din8o5ljdi8a4" path="res://SCENES/spawn.tscn" id="5_j0fon"]
+
+[node name="Monumento" type="Node2D"]
+script = ExtResource("1_qfpvo")
+
+[node name="Background" parent="." instance=ExtResource("1_kmmvh")]
+
+[node name="Pers" parent="." instance=ExtResource("2_byw3i")]
+
+[node name="TileMap" parent="." instance=ExtResource("3_26los")]
+layer_0/tile_data = PackedInt32Array(1572865, 917504, 20, 1572866, 983040, 20, 1572867, 1048576, 20, 1572868, 1114112, 20, 1572869, 1179648, 20, 1572870, 1245184, 20, 1572871, 1310720, 20, 1572872, 1376256, 20, 1572873, 1441792, 20, 1572874, 1507328, 20, 1572875, 1572864, 20, 1572876, 1638400, 20, 1572877, 1703936, 20, 1572878, 1769472, 20, 1572879, 917504, 20, 1572880, 983040, 20, 1572881, 1048576, 20, 1572882, 1114112, 20, 1572883, 1179648, 20, 1572884, 1245184, 20, 1572885, 1310720, 20, 1572886, 1376256, 20, 1572887, 1441792, 20, 1572888, 1507328, 20, 1572889, 1572864, 20, 1572890, 1638400, 20, 1572891, 1703936, 20, 1572892, 1769472, 20, 1572893, 917504, 20, 1572894, 983040, 20, 1572895, 1048576, 20, 1572896, 1114112, 20, 1572897, 1179648, 20, 1572898, 1245184, 20, 1572899, 1310720, 20, 1572900, 1376256, 20, 1572901, 1441792, 20, 1572902, 1507328, 20, 1572903, 1572864, 20, 1572904, 1638400, 20, 1572905, 1703936, 20, 1572906, 1769472, 20)
+
+[node name="Spawn" parent="." instance=ExtResource("5_j0fon")]
+position = Vector2(55, 360)

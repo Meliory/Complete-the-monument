@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cth7frvkdrnuu"]
+
+[ext_resource type="Script" uid="uid://dd1opo4d582by" path="res://SCRIPTS/moving_platform_small.gd" id="1_7r0ai"]
+[ext_resource type="Texture2D" uid="uid://vfm71wd44oiw" path="res://ASSETS/textures/tileMap/MovPlS.png" id="1_stj3y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpbed"]
+size = Vector2(48, 32)
+
+[node name="MovingPlatformSmall" type="Node2D"]
+script = ExtResource("1_7r0ai")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+texture = ExtResource("1_stj3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+shape = SubResource("RectangleShape2D_vpbed")

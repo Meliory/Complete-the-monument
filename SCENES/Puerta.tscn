@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://dgq2auqso2ohd"]
+
+[ext_resource type="Script" uid="uid://b0txr6i7lu1ee" path="res://SCRIPTS/Puerta.gd" id="1_5sqa0"]
+[ext_resource type="Texture2D" uid="uid://1gd6va68mphd" path="res://ASSETS/textures/lights/sem_green.png" id="1_tq0c0"]
+[ext_resource type="Texture2D" uid="uid://4iv7yfh0v0ig" path="res://ASSETS/textures/lights/sem_red.png" id="2_px066"]
+[ext_resource type="Texture2D" uid="uid://br6l13qjtfvem" path="res://ASSETS/textures/tileMap/movPlB.png" id="3_4mw35"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ym533"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tq0c0")
+}],
+"loop": true,
+"name": &"g",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_px066")
+}],
+"loop": true,
+"name": &"r",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar4o2"]
+size = Vector2(80, 32)
+
+[node name="Puerta" type="Node2D"]
+position = Vector2(-8, 0)
+script = ExtResource("1_5sqa0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-8, -16)
+sprite_frames = SubResource("SpriteFrames_ym533")
+animation = &"r"
+autoplay = "r"
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+position = Vector2(32, 0)
+rotation = 1.57079
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+texture = ExtResource("3_4mw35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+shape = SubResource("RectangleShape2D_ar4o2")

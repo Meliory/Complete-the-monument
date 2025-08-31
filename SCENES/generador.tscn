@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2dswyu4n76tc"]
+
+[ext_resource type="Texture2D" uid="uid://ct43iqt2hhw0" path="res://ASSETS/textures/enemies/spawner.png" id="1_0q73c"]
+[ext_resource type="Texture2D" uid="uid://8yisql3rktq6" path="res://ASSETS/textures/enemies/y.png" id="1_h8uwl"]
+[ext_resource type="Script" uid="uid://w816jo3q6xk6" path="res://SCRIPTS/generador.gd" id="1_qrcm4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4sfn"]
+size = Vector2(24, 24)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2wjm"]
+bg_color = Color(0.521569, 0, 0.12549, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6nne"]
+bg_color = Color(0, 0.803922, 0.372549, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Generador" type="StaticBody2D" groups=["Generador"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_qrcm4")
+
+[node name="Generation" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="Slime" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_h8uwl")
+
+[node name="Box" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_0q73c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_h4sfn")
+
+[node name="Life" type="ProgressBar" parent="."]
+offset_left = -47.0
+offset_top = -38.0
+offset_right = 291.0
+offset_bottom = -11.0
+scale = Vector2(0.275, 0.275)
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_styles/background = SubResource("StyleBoxFlat_j2wjm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_r6nne")
+max_value = 4.0
+value = 2.0
+
+[connection signal="timeout" from="Generation" to="." method="_on_generation_timeout"]
